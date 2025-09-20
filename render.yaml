@@ -1,0 +1,20 @@
+services:
+  - type: web
+    name: cattle-classifier
+    env: python
+    plan: starter
+    buildCommand: |
+      pip install -r requirements.txt
+      cd frontend && npm install && npm run build
+    startCommand: python -m uvicorn backend.main:app --host 0.0.0.0 --port $PORT
+    envVars:
+      - key: MONGODB_URL
+        value: mongodb://localhost:27017
+      - key: PORT
+        value: 8000
+      - key: PYTHONPATH
+        value: /opt/render/project/src
+    healthCheckPath: /health
+    autoDeploy: true
+
+

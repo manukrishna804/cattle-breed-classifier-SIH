@@ -135,14 +135,17 @@ class MainPage extends React.Component {
 
         if (predictions.length > 0) {
 
-            const predictionItems = predictions.map((item) =>
-                <li>{item.class} ({item.prob * 100}%) </li>
+            const predictionItems = predictions.map((item, index) =>
+                <li key={index}>{item.class} ({item.prob * 100}%) </li>
             );
 
             return (
-                <ul>
-                    {predictionItems}
-                </ul>
+                <div className="prediction-results">
+                    <h3>Prediction Results</h3>
+                    <ul>
+                        {predictionItems}
+                    </ul>
+                </div>
             )
 
         } else {
@@ -159,74 +162,90 @@ class MainPage extends React.Component {
         this._onUrlChange(item.url);
     };
     render() {
-        const sampleImages = APP_CONFIG.sampleImages;
+        const sampleImages = APP_CONFIG.sampleImages || [];
         return (
-            <div>
+            <div className="container">
                 <h2>{APP_CONFIG.description}</h2>
-
-                <p>Select an image </p>
+                <p className="text-center text-muted mb-4">Upload an image or provide a URL to identify the cattle breed</p>
 
                 <Form>
-                    <FormGroup>
-                        <div>
-                            <p>Provide a Url</p>
-                            <div>
-
-                                <UncontrolledDropdown >
-                                    <DropdownToggle caret>
-                                        Sample Image Url
-                                    </DropdownToggle>
-                                    <DropdownMenu>
-                                        {sampleImages.map(si =>
-                                            <DropdownItem onClick={()=>this.sampleUrlSelected(si)}>
-                                                {si.name}
-                                            </DropdownItem>)
-                                        }
-
-                                    </DropdownMenu>
-                                </UncontrolledDropdown>
-
-                            </div>
-                            <Input value={this.state.url} name="file" onChange={(e)=>this._onUrlChange(e.target.value)}
-                            />
+                    <div className="row">
+                        <div className="col-md-6">
+                            <FormGroup>
+                                <h4>📷 Upload Image</h4>
+                                <div id={"upload_button"}>
+                                    <Label for="imageUpload" className="btn btn-primary w-100">
+                                        <Input type="file" name="file" id="imageUpload" accept="image/*" 
+                                            onChange={this._onFileUpload}/>
+                                        📁 Choose File
+                                    </Label>
+                                </div>
+                            </FormGroup>
                         </div>
-                    </FormGroup>
-
-                    <h3>OR</h3>
-                    <FormGroup id={"upload_button"}>
-                        <div>
-                            <p>Upload an image</p>
-                        </div>
-                        <Label for="imageUpload">
                         
-                            <Input type="file" name="file" id="imageUpload" accept="image/*" 
-                                onChange={this._onFileUpload}/>
-                            <span className="btn btn-primary">Upload</span>
-                        </Label>
-                    </FormGroup>
+                        <div className="col-md-6">
+                            <FormGroup>
+                                <h4>🔗 Image URL</h4>
+                                <div className="mb-3">
+                                    <UncontrolledDropdown>
+                                        <DropdownToggle caret className="w-100">
+                                            📋 Sample Images
+                                        </DropdownToggle>
+                                        <DropdownMenu>
+                                            {sampleImages.map((si, index) =>
+                                                <DropdownItem key={index} onClick={()=>this.sampleUrlSelected(si)}>
+                                                    {si.name}
+                                                </DropdownItem>)
+                                            }
+                                        </DropdownMenu>
+                                    </UncontrolledDropdown>
+                                </div>
+                                <Input 
+                                    value={this.state.url || ""} 
+                                    name="url" 
+                                    placeholder="Enter image URL..."
+                                    onChange={(e)=>this._onUrlChange(e.target.value)}
+                                />
+                            </FormGroup>
+                        </div>
+                    </div>
 
-                    <img src={this.state.file} className={"img-preview"} hidden={!this.state.imageSelected}/>
+                    {this.state.imageSelected && (
+                        <div className="text-center">
+                            <img src={this.state.file} className={"img-preview"} alt="Selected cattle"/>
+                        </div>
+                    )}
 
-                    <FormGroup>
-                        <Button color="success" onClick={this._predict}
-                                disabled={this.state.isLoading}> Predict</Button>
-                        <span className="p-1 "/>
-                        <Button color="danger" onClick={this._clear}> Clear</Button>
-                    </FormGroup>
-
+                    <div className="text-center mt-4">
+                        <Button 
+                            color="success" 
+                            size="lg"
+                            onClick={this._predict}
+                            disabled={this.state.isLoading || !this.state.imageSelected}
+                            className="me-3"
+                        > 
+                            🔍 Predict Breed
+                        </Button>
+                        <Button 
+                            color="danger" 
+                            size="lg"
+                            onClick={this._clear}
+                            disabled={this.state.isLoading}
+                        > 
+                            🗑️ Clear
+                        </Button>
+                    </div>
 
                     {this.state.isLoading && (
-                        <div>
-                            <Spinner color="primary" type="grow" style={{width: '5rem', height: '5rem'}}/>
-
+                        <div className="text-center mt-4">
+                            <Spinner color="primary" type="grow" style={{width: '4rem', height: '4rem'}}/>
+                            <p className="mt-3">Analyzing image...</p>
                         </div>
                     )}
 
                 </Form>
 
                 {this.renderPrediction()}
-
-
             </div>
         );
     }
