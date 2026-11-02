@@ -44,7 +44,7 @@ A modern, AI-powered web application for classifying Indian cattle and buffalo b
 
 1. **Clone the repository**
    ```bash
-   git clone https://github.com/yourusername/cattle-breed-classifier.git
+   https://github.com/manukrishna804/cattle-breed-classifier-SIH.git
    cd cattle-breed-classifier
    ```
 
@@ -272,7 +272,7 @@ This project is licensed under the MIT License - see the [LICENSE](LICENSE) file
 - **Documentation**: [Wiki](https://github.com/yourusername/cattle-breed-classifier/wiki)
 - **Issues**: [GitHub Issues](https://github.com/yourusername/cattle-breed-classifier/issues)
 - **Discussions**: [GitHub Discussions](https://github.com/yourusername/cattle-breed-classifier/discussions)
-- **Email**: support@cattleclassifier.com
+- **Email**: manukrishna804@gmail.com
 
 ## 🔮 Roadmap
 
